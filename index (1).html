@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>StudyHub — Shared Study Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+  <div id="authScreen" class="authwrap">
+    <section class="authcard">
+      <div class="brand"><span class="brandmark">S</span><span>StudyHub</span></div>
+      <h1>Welcome back</h1>
+      <p class="sub">Sign in to your shared study library.</p>
+      <div id="authNotice" class="notice"></div>
+      <form id="loginForm">
+        <div class="field"><label>Email address</label><input id="email" type="email" autocomplete="username" required placeholder="you@example.com"></div>
+        <div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password" required placeholder="Your password"></div>
+        <button class="btn" style="width:100%;margin-top:8px">Sign in</button>
+      </form>
+      <form id="passwordForm" class="hidden">
+        <div class="field"><label>New password</label><input id="newPassword" type="password" minlength="8" required placeholder="At least 8 characters"></div>
+        <button class="btn" style="width:100%">Set password</button>
+      </form>
+      <p class="authhint">StudyHub is invitation-only. New members must be invited by the administrator. If you have an invitation, open its email link first, then sign in here.</p>
+    </section>
+  </div>
+
+  <div id="app" class="shell hidden">
+    <aside>
+      <div class="brand"><span class="brandmark">S</span><span class="brandtext">StudyHub</span></div>
+      <div>
+        <div class="navlabel">LIBRARY</div>
+        <button class="navbtn active" id="allNav"><span class="navicon">▦</span><span class="navtext">All materials</span></button>
+        <button class="navbtn" id="recentNav"><span class="navicon">◷</span><span class="navtext">Recently added</span></button>
+      </div>
+      <div>
+        <div class="navlabel">YOUR WORKSPACE</div>
+        <button class="navbtn" id="uploadNav"><span class="navicon">＋</span><span class="navtext">Upload material</span></button>
+      </div>
+      <div class="sidebottom">A shared space for better learning.<br>Only invited members can access this library.</div>
+    </aside>
+    <main>
+      <header class="topbar">
+        <div><h1>Study Library</h1><div class="sub">All your learning resources, together.</div></div>
+        <div class="userpill"><span class="avatar" id="avatar">S</span><span class="email" id="userEmail">Member</span><button id="logoutBtn" class="iconbtn" title="Sign out">↗</button></div>
+      </header>
+      <div id="appNotice" class="notice"></div>
+      <section class="stats">
+        <div class="stat"><div class="staticon">▤</div><div><strong id="totalCount">—</strong><span>Total files</span></div></div>
+        <div class="stat"><div class="staticon" style="background:#e9f8f1">▣</div><div><strong id="subjectCount">—</strong><span>Subjects</span></div></div>
+        <div class="stat"><div class="staticon" style="background:#fff3e5">↥</div><div><strong id="myCount">—</strong><span>Uploaded by me</span></div></div>
+      </section>
+      <div class="toolbar">
+        <h2 id="listTitle">All study materials</h2>
+        <div class="tools"><div class="search"><input id="searchInput" type="search" placeholder="Search files, subjects..."></div><button class="btn" id="openUpload">＋ Upload file</button></div>
+      </div>
+      <div class="filters" id="filters"></div>
+      <section class="panel filelist">
+        <div class="filehead"><span>FILE NAME</span><span>SUBJECT</span><span>UPLOADED BY</span><span>DATE ADDED</span><span style="text-align:right">ACTIONS</span></div>
+        <div id="fileRows"><div class="empty"><div class="big">▤</div>Loading your shared library...</div></div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modalback" id="uploadModal">
+    <section class="modal">
+      <h2>Upload study material</h2><p>Your file will be available to every invited StudyHub member.</p>
+      <div id="uploadNotice" class="notice"></div>
+      <form id="uploadForm">
+        <div class="field"><label>Choose file</label><input id="fileInput" type="file" required></div>
+        <div class="field"><label>File title</label><input id="fileTitle" maxlength="140" required placeholder="e.g. Chapter 3 — Integration Notes"></div>
+        <div class="field"><label>Subject</label><select id="fileSubject" required><option value="">Select subject</option><option>Mathematics</option><option>Physics</option><option>Chemistry</option><option>Computer Science</option><option>English</option><option>Other</option></select></div>
+        <div class="field"><label>Chapter / topic (optional)</label><input id="fileChapter" maxlength="100" placeholder="e.g. Applications of Derivatives"></div>
+        <div class="field"><label>Short description (optional)</label><textarea id="fileDescription" rows="2" maxlength="400" placeholder="What does this material contain?"></textarea></div>
+        <div class="modalactions"><button type="button" class="btn ghost" id="closeUpload">Cancel</button><button class="btn" id="submitUpload">Upload to library</button></div>
+      </form>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
